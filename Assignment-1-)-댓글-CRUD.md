@@ -1,10 +1,4 @@
-## 📝 Assignment 1-1 ) Redux-toolkit (slice,store 생성부분 여기에작성)
+## 📝 Assignment 1-1 ) 세부 부제목 여기에 작성해주세요
 - 🙋🏻‍♀️ 담당자 : 
 - 🔑 Best-Practice : 
 
-
-
-
-## 📝 Assignment 1-2 ) dispatch Hooks, axio 관련
-- 🙋🏻‍♀️ 담당자 : 
-- 🔑 Best-Practice : 
