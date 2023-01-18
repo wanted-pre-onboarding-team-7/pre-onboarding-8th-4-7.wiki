@@ -2,13 +2,10 @@
 - API 서버와 통신해서 작동하는 댓글 프로젝트를 Redux를 통해 구현
 
 ### 기본 언어 및 기술
-1. Redux- Toolkit 
---------------
-<스타일 라이브러리>
-styled-components
-----------------
-<언어>
-TS
+1. 개발환경 : react (cra with TypeScript)
+2. 상태관리 : Redux- Toolkit 
+3. 스타일 라이브러리 : styled-components
+
 
 ### 역할 배분
 ```
