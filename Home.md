@@ -1,6 +1,9 @@
 # 🏁 4주차 과제 
 - API 서버와 통신해서 작동하는 댓글 프로젝트를 Redux를 통해 구현
 
+### 팀 컴벤션
+- [공통 팀 건벤션]()
+
 ### 기본 언어 및 기술
 1. 개발환경 : react (cra with TypeScript)
 2. 상태관리 : Redux- Toolkit 
