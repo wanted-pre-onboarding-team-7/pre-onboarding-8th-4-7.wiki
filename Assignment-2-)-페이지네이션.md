@@ -54,7 +54,7 @@ export default pageSlice.reducer;
 ```
 
 
-### 1. 페이지네이션 컴포넌트
+### 2. 페이지네이션 컴포넌트
 - `PageList.tsx` 파일
    - currentPage 를 받아와 현재 index 값과 일치하는지 여부로 클릭한 버튼의 active 를 활성화
    - 페이지 버튼 클릭시
