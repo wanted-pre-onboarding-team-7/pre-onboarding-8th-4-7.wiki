@@ -1,8 +1,5 @@
 ## 📝 Assignment 2-1 ) 세부 부제목 여기에 작성해주세요
-- 🙋🏻‍♀️ 담당자 : 
-- 🔑 Best-Practice : 
+- 🙋🏻‍♀️ 담당자 : 경지윤, 차지환
+- 🔑 Best-Practice : 경지윤
 
 
-## 📝 Assignment 2-2 ) 세부 부제목 여기에 작성해주세요
-- 🙋🏻‍♀️ 담당자 : 
-- 🔑 Best-Practice : 
