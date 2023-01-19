@@ -1,7 +1,9 @@
 ## 📝 Assignment 3) 클래스를 활용한 form 양식 처리
 - 🙋🏻‍♀️ 담당자 : 유서경, 임수진
 
-- 동일한 `IForm`을 구현한 `NewEmptyForm` `EditForm`
+- 동일한 `IForm`을 구현한 클래스 2 개 
+    - `NewEmptyForm`: comment create 시 사용
+    - `EditForm`: 기존 comment edit 시 사용
 
 ```ts
 export interface IForm {
@@ -63,9 +65,14 @@ export class EditForm implements IForm {
 
 **컴포넌트에서 사용**
 
+- `isEditMode.mode = false`일 때 `NewEmptyForm` 인스턴스 사용
 ```tsx
   const [commentData, setCommentData] = useState<IForm>(new NewEmptyForm());
 
+```
+
+- `isEditMode.mode = true`일 때 `EditForm` 인스턴스 생성
+```tsx
   useEffect(() => {
     if (isEditMode.mode) {
       const editComment: IComment =
@@ -74,5 +81,13 @@ export class EditForm implements IForm {
     }
   }, [isEditMode]);
 
+```
 
+- Form이 제출된 뒤에 `NewEmptyForm` 인스턴스로 comment 초기화
+```tsx
+ const onSubmitComment = async (event: FormEvent<HTMLFormElement>) => {
+   
+    ...
+    setCommentData(new NewEmptyForm()); // comment 초기화
+  };
 ```
