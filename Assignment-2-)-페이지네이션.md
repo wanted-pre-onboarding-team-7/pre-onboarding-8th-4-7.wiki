@@ -1,9 +1,9 @@
-## 📝 Assignment 2-1 ) 세부 부제목 여기에 작성해주세요
+## 📝 Assignment 2-1 ) 페이지네이션 관련 redux 코드 작성
 - 🙋🏻‍♀️ 담당자 : 경지윤, 차지환
 - 🔑 Best-Practice : 경지윤
 
 
-### 1. 페이지네이션 관련 slice 작성
+### 🏁 페이지네이션 관련 slice 작성
 
 - `pageSlice.ts`
   - state 값으로 관리되는 데이터
@@ -53,8 +53,11 @@ export default pageSlice.reducer;
   }, [dispatch]);
 ```
 
+## 📝 Assignment 2-2 ) 페이지네이션 구현
+- 🙋🏻‍♀️ 담당자 : 경지윤
+- 🔑 Best-Practice : 유서경
 
-### 2. 페이지네이션 컴포넌트
+### 🏁 페이지네이션 컴포넌트
 - `PageList.tsx` 파일
    - currentPage 를 받아와 현재 index 값과 일치하는지 여부로 클릭한 버튼의 active 를 활성화
    - 페이지 버튼 클릭시
