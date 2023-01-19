@@ -1,7 +1,7 @@
 ## 📝 Assignment 1-1 ) Redux toolkit 사용한 전역 상태 관리
 - 페이지네이션, 댓글 각각의 상태를 나누어 관리 
 - 또한 입력 폼이 수정 모드인지 작성 모드인지에 대한 분기 처리를 위한 state를 구현
-#### commentSlice.ts(comment 전역 상태 관리)
+### commentSlice.ts(comment 전역 상태 관리)
 ```ts
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 import { delComment, postComment, putComment } from '../api/api';
@@ -129,6 +129,50 @@ export const { editMode, cancelEditMode } = EditModeSlice.actions;
 export default EditModeSlice.reducer;
 ```
 - 댓글을 클릭할 때 입력 폼에서 해당 댓글에 대한 value들을 나타내기 위해 해당 댓글의 id값과 mode의 boolean형을 주어 구현함
+
 ## 📝 Assignment 1-2 ) Axios를 사용한 api 통신
 - 🙋🏻‍♀️ 담당자 : 이수창, 김수진
 - 🔑 Best-Practice : 경지윤
+### axiosClient.ts
+ * 서버에 데이터를 요청하고 받아올때 공통으로 작성하는 코드를 줄이기 위해 `interceptors`메소드 사용
+
+```ts
+import axios from 'axios';
+
+const BASE_URL = 'http://localhost:4000/comments';
+export const axiosClient = axios.create({ baseURL: BASE_URL });
+
+axiosClient.interceptors.response.use((response) => {
+  return response.data;
+});
+
+```
+
+### api.ts 
+ * 페이지네이션의 목적을 분명히 하기위해 url에 옵션을 추가해 전체 댓글이 아닌 페이지마다 4개의 Comment만 `get`요청을 통해 받아옴
+* 받아오는 데이터의 타입을 interface로 설정해 코드의 생산성 향상
+```ts
+import { IComment } from '../type';
+import { axiosClient } from './axiosClient';
+
+export const getComments = () => {
+  return axiosClient.get('/');
+};
+
+export const getCommentsByPage = (pageNum: number) => {
+  return axiosClient.get(`?_page=${pageNum}&_limit=4&_order=desc&_sort=id
+  `);
+};
+export const postComment = (comment: IComment) => {
+  return axiosClient.post('/', comment);
+};
+
+export const delComment = (commentId: number) => {
+  return axiosClient.delete(`/${commentId}`);
+};
+
+export const putComment = (commentId: number, comment: IComment) => {
+  return axiosClient.put(`/${commentId}`, comment);
+};
+
+```
