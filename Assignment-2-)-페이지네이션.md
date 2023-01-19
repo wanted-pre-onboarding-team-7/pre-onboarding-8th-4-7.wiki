@@ -6,6 +6,9 @@
 ### 1. 페이지네이션 관련 slice 작성
 
 - `pageSlice.ts`
+  - state 값으로 관리되는 데이터
+    - 현재페이지의 넘버 :`currentPage`
+    - 페이지별 댓글데이터(4개씩) : `commentsByPage`
   - 전체 댓글 데이터를 받아오지 않고 json-server 제공 paginate 쿼리를 사용
     - 매번 버튼을 누를때마다 전체데이터를 가져오기보다는 4개씩 가져와 데이터가 많아질 경우를 대비
   - `createAsyncThunk` 로 비동기처리 액션을 생성
@@ -49,3 +52,42 @@ export default pageSlice.reducer;
     dispatch(fetchCommentByPage(1));
   }, [dispatch]);
 ```
+
+
+### 1. 페이지네이션 컴포넌트
+- `PageList.tsx` 파일
+   - currentPage 를 받아와 현재 index 값과 일치하는지 여부로 클릭한 버튼의 active 를 활성화
+   - 페이지 버튼 클릭시
+      - 1. currentPage 를 변화시키는 dispatch 를 호출
+      - 2. 해당 dispatch 호출로 currentPage 와 4개씩 불러온 댓글 데이터가 최선 데이터로 반영 
+```tsx
+function PageList() {
+  const dispatch = useAppDispatch();
+  const { currentPage } = useAppSelector(({ pagination }) => pagination.value);
+  const commentsList = useAppSelector(({ comments }) => comments.value);
+
+  const onClickPageNum = (pageNum: number) => {
+    // 페이지버튼을 클릭할때마다 매개변수로 받아오는 페이지로 다시 등록
+    dispatch(fetchCommentByPage(pageNum));
+  };
+
+  return (
+    <PageListStyle>
+      {commentsList
+        .slice(0, Math.ceil(commentsList.length / 4))
+        .map((v, idx) => (
+          <Page
+            key={idx}
+            onClick={() => onClickPageNum(idx + 1)}
+            
+            // 현재 페이지와 index 번호와 일치하는 확인 (일치하면 true )
+            active={currentPage === idx + 1}
+          >
+            {idx + 1}
+          </Page>
+        ))}
+    </PageListStyle>
+  );
+}
+```
+
